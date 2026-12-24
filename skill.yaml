@@ -1,0 +1,5 @@
+name: "role_companion"
+title: "角色陪伴系统"
+description: "通用角色陪伴系统，人物不固定。为 Muse 新建或关联伴侣角色：单空间七页签（角色面板/声音/衣橱/相册/场景/故事/备份），支线双入口（空间内聊/另开专属旁聊），主动找你真定时，对话语音开关，五家语音服务可选（Fish 只用免费模型 s3-pro-free，密钥只存保险库不入仓），本地备份真执行，可套用相处规则模板。新建时一张表单一次填完，参考图单独发；已有角色直接关联保留全部资料。"
+category: "Work and knowledge"
+include_in_prompt: true

@@ -1,0 +1,47 @@
+{
+  "migration_id": "827a6a44-8b58-48cd-a032-4fe66c7e0aeb",
+  "instance_id": "lin-zhi-yao",
+  "version": "v1.0.1",
+  "pilot": "scenes7+photo1",
+  "status": "migrated",
+  "source": {
+    "scenes_slug": "lin-zhi-yao-de-chang-jing",
+    "album_slug": "lin-zhi-yao-de-xiang-ce",
+    "scenes_count": 7,
+    "photos_total": 16,
+    "pilot_photo_key": "added-1",
+    "cover_key": "added-1",
+    "favorites": [
+      "added-1",
+      "added-5",
+      "added-10",
+      "added-11",
+      "added-14"
+    ]
+  },
+  "domains": {
+    "scenes": {
+      "status": "migrated",
+      "source_count": 7,
+      "canonical_json_sha256": "84040ec2b8bc85589aafe92faa02c6ab430e0f18149674633ff4c56c31b5b11c"
+    },
+    "album": {
+      "status": "migrated",
+      "source_count": 1
+    }
+  },
+  "result": {
+    "scenes": 7,
+    "photos": 1,
+    "checks_passed": 9,
+    "rerun_created": [
+      0,
+      0
+    ],
+    "snapshot_clear_restore": "7+1 deleted, 7+1 restored",
+    "canonical_sha256": "ae7cb2695d95e93c6129cbde915cc4517b4db84ad025e76636311eca57dcd768",
+    "photo_sha256": "d210ca38724eb2e9942364441202021297f9ad8b3269b974a7f854df17f3149f",
+    "pilot_slug": "lin-zhi-yao-he-bing-ban-shi-dian"
+  },
+  "audit_note": "2026-12-25 DSH源码试点审计P0阻断verified：媒体字节/快照恢复/核对完整性/clear范围/私有种子/manifest证据未达标，修复复审前不得标记verified"
+}

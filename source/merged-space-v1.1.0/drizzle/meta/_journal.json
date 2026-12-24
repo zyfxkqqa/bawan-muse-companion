@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1798142035506,
+      "tag": "0001_initial",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1798142035506,
+      "tag": "0002_pilot_scenes_album_idmap",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798143592629,
+      "tag": "0003_step3_core_domains",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1798144006386,
+      "tag": "0004_step4_album_media_and_voice_clips",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1798144564432,
+      "tag": "0005_audit_p0_migration_id_thumbs",
+      "breakpoints": true
+    }
+  ]
+}

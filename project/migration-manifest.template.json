@@ -1,0 +1,71 @@
+{
+  "migration_id": "<uuid>",
+  "instance_id": "<instance-id>",
+  "version": "v1.0.1",
+  "status": "pending",
+  "domains": {
+    "role": {
+      "status": "pending",
+      "source_count": null,
+      "target_count": null,
+      "canonical_json_sha256": null,
+      "blob_sha256": {},
+      "second_readback": null,
+      "id_map_file": "id-map.jsonl"
+    },
+    "wardrobe": {
+      "status": "pending",
+      "source_count": null,
+      "target_count": null,
+      "canonical_json_sha256": null,
+      "blob_sha256": {},
+      "second_readback": null,
+      "id_map_file": "id-map.jsonl"
+    },
+    "scenes": {
+      "status": "pending",
+      "source_count": null,
+      "target_count": null,
+      "canonical_json_sha256": null,
+      "blob_sha256": {},
+      "second_readback": null,
+      "id_map_file": "id-map.jsonl"
+    },
+    "story": {
+      "status": "pending",
+      "source_count": null,
+      "target_count": null,
+      "canonical_json_sha256": null,
+      "blob_sha256": {},
+      "second_readback": null,
+      "id_map_file": "id-map.jsonl"
+    },
+    "voice": {
+      "status": "pending",
+      "source_count": null,
+      "target_count": null,
+      "canonical_json_sha256": null,
+      "blob_sha256": {},
+      "second_readback": null,
+      "id_map_file": "id-map.jsonl"
+    },
+    "album": {
+      "status": "pending",
+      "source_count": null,
+      "target_count": null,
+      "canonical_json_sha256": null,
+      "blob_sha256": {},
+      "second_readback": null,
+      "id_map_file": "id-map.jsonl"
+    },
+    "backup": {
+      "status": "pending",
+      "source_count": null,
+      "target_count": null,
+      "canonical_json_sha256": null,
+      "blob_sha256": {},
+      "second_readback": null,
+      "id_map_file": "id-map.jsonl"
+    }
+  }
+}

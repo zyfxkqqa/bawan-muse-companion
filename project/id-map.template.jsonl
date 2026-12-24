@@ -1,0 +1,1 @@
+{"migration_id":"<uuid>","domain":"scenes","source_id":"<source-id>","target_id":"<target-id>","source_photo_key":null,"idempotency_key":"<migration_id>:scenes:<source-id>","status":"pending"}

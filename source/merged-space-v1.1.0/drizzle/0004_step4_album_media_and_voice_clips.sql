@@ -1,0 +1,22 @@
+CREATE TABLE voice_clips (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  source_id INTEGER NOT NULL UNIQUE,
+  idempotency_key TEXT NOT NULL UNIQUE,
+  voice_source_id INTEGER,
+  voice_target_id INTEGER,
+  voice_title TEXT NOT NULL DEFAULT '',
+  ref_id TEXT NOT NULL DEFAULT '',
+  model TEXT NOT NULL DEFAULT '',
+  text TEXT NOT NULL DEFAULT '',
+  text_sha256 TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT '',
+  blob_key TEXT,
+  blob_sha256 TEXT,
+  format TEXT NOT NULL DEFAULT '',
+  http_status INTEGER,
+  duration_sec REAL,
+  size_bytes INTEGER,
+  error TEXT NOT NULL DEFAULT '',
+  service TEXT NOT NULL DEFAULT 'fish',
+  source_created_at INTEGER NOT NULL
+);

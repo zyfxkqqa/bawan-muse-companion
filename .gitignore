@@ -1,0 +1,16 @@
+_keys/
+snapshots/
+*.local.json
+workspace/
+blobs/
+.env*
+app.db
+app.db-*
+node_modules/
+.space-build/
+.space-build-*/
+audits/
+*.tsbuildinfo
+client/dist/
+server/dist/
+server/.generated/
