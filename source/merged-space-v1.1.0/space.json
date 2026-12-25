@@ -1,8 +1,8 @@
 {
-  "description": "角色陪伴系统合并版：七页签单空间，私有数据经清单导入只存数据库；逐字段核对、行内媒体哈希、快照真恢复与证据生成。",
+  "description": "单空间七页签角色陪伴系统，人物不固定，安装时由用户自定义。",
   "entry": "client/dist/index.html",
-  "name": "林知遥合并版试点",
+  "name": "角色陪伴系统",
   "platformVersion": 33,
   "runtime": "typescript",
-  "slug": "lin-zhi-yao-he-bing-ban-shi-dian"
+  "slug": "role-companion-free-v1"
 }

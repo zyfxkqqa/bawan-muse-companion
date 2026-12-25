@@ -1,8 +1,0 @@
-{"migration_id": "827a6a44-8b58-48cd-a032-4fe66c7e0aeb", "domain": "scenes", "source_id": 7, "target_id": null, "idempotency_key": "827a6a44-8b58-48cd-a032-4fe66c7e0aeb:scenes:7", "status": "pending"}
-{"migration_id": "827a6a44-8b58-48cd-a032-4fe66c7e0aeb", "domain": "scenes", "source_id": 3, "target_id": null, "idempotency_key": "827a6a44-8b58-48cd-a032-4fe66c7e0aeb:scenes:3", "status": "pending"}
-{"migration_id": "827a6a44-8b58-48cd-a032-4fe66c7e0aeb", "domain": "scenes", "source_id": 6, "target_id": null, "idempotency_key": "827a6a44-8b58-48cd-a032-4fe66c7e0aeb:scenes:6", "status": "pending"}
-{"migration_id": "827a6a44-8b58-48cd-a032-4fe66c7e0aeb", "domain": "scenes", "source_id": 5, "target_id": null, "idempotency_key": "827a6a44-8b58-48cd-a032-4fe66c7e0aeb:scenes:5", "status": "pending"}
-{"migration_id": "827a6a44-8b58-48cd-a032-4fe66c7e0aeb", "domain": "scenes", "source_id": 4, "target_id": null, "idempotency_key": "827a6a44-8b58-48cd-a032-4fe66c7e0aeb:scenes:4", "status": "pending"}
-{"migration_id": "827a6a44-8b58-48cd-a032-4fe66c7e0aeb", "domain": "scenes", "source_id": 2, "target_id": null, "idempotency_key": "827a6a44-8b58-48cd-a032-4fe66c7e0aeb:scenes:2", "status": "pending"}
-{"migration_id": "827a6a44-8b58-48cd-a032-4fe66c7e0aeb", "domain": "scenes", "source_id": 1, "target_id": null, "idempotency_key": "827a6a44-8b58-48cd-a032-4fe66c7e0aeb:scenes:1", "status": "pending"}
-{"migration_id": "827a6a44-8b58-48cd-a032-4fe66c7e0aeb", "domain": "album", "source_id": 1, "source_photo_key": "added-1", "target_id": null, "idempotency_key": "827a6a44-8b58-48cd-a032-4fe66c7e0aeb:album:1", "status": "pending"}

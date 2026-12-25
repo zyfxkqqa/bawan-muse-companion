@@ -132,7 +132,7 @@ export default function ScenesTab({
         </p>
       )}
       {!q.isPending && scenes.length === 0 && (
-        <EmptyState text="暂无场景，去「备份」页导入试点数据。"
+        <EmptyState text="暂无场景，去「备份」页导入示例数据。"
           actionLabel="去备份页导入" onAction={onGoBackup} />
       )}
       <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">

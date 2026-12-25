@@ -363,7 +363,7 @@ export default function VoiceTab({ onGoBackup }: { onGoBackup: () => void }) {
           </h3>
           <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
             <TextField label="声线关键词" value={fishQuery} onChange={setFishQuery}
-              placeholder="如：御姐 / 温柔 / 少女" />
+              placeholder="如：沉稳 / 温柔 / 元气" />
             <TextField label="标签（可选）" value={fishTag} onChange={setFishTag}
               placeholder="如：female" />
           </div>

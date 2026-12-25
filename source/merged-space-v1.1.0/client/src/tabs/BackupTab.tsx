@@ -340,7 +340,7 @@ export default function BackupTab({
       <p className="mt-2 text-sm">
         状态：<strong>已迁移 · 待复审</strong>
         <span className="text-[var(--dim)]">
-          （并行一周未满、源端对账未完、DSH 未复审；旧七空间不删、自动备份开关默认关由你开、安装包未发布）
+          （自动备份默认关，由你开启；备份文件与快照均在本空间内）
         </span>
       </p>
       <h3 className={`${h3} mt-6`}>自动备份设置</h3>
@@ -382,7 +382,7 @@ export default function BackupTab({
           <h3 className={`${h3} mt-7`}>回归计数</h3>
           <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">
             <span>相册总数 <strong>{d.regression.photos}</strong></span>
-            <span>试点照片 <strong>{d.regression.pilotPhotoPresent ? 1 : 0}</strong>（与相册总数分开计）</span>
+            <span>示例照片 <strong>{d.regression.pilotPhotoPresent ? 1 : 0}</strong>（与相册总数分开计）</span>
             <span>封面 <strong>{d.regression.coverCount}</strong></span>
             <span>最爱 <strong>{d.regression.favorites}</strong></span>
             <span>缩略图 <strong>{d.regression.thumbsOk}/{d.regression.thumbsTotal}</strong></span>
@@ -396,7 +396,7 @@ export default function BackupTab({
             清单来源 {d.regression.manifestOrigin ?? "无"}
             {d.regression.sourceManifestOrigin
               ? ` · 源清单已导入（${d.regression.sourceManifestOrigin}）`
-              : " · 源清单未导入，生成记录/足迹待源端对账"}
+              : " · 源清单未导入，生成记录/足迹待源清单核对"}
           </p>
         </>
       )}
@@ -525,20 +525,20 @@ export default function BackupTab({
         <p className="mt-2 text-sm text-[var(--dim)]">还没有核心域核对记录，导入后自动逐域核对。</p>
       )}
 
-      <h3 className={`${h3} mt-7`}>试点 · 场景 / 相册</h3>
+      <h3 className={`${h3} mt-7`}>基础示例 · 场景 / 相册</h3>
       <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">
         <span>场景 <strong>{data?.scenesCount ?? "…"}</strong></span>
-        <span>试点照片 <strong>{data ? (data.pilotPhotoPresent ? 1 : 0) : "…"}</strong></span>
+        <span>示例照片 <strong>{data ? (data.pilotPhotoPresent ? 1 : 0) : "…"}</strong></span>
         <VerifyBadge verify={verify} />
         <span className="text-[var(--dim)]">
           快照 {data?.hasSnapshot && data.snapshotAt ? fmtTime(data.snapshotAt) : "无"}
         </span>
       </p>
-      <div className="mt-3 flex flex-wrap gap-2" aria-label="试点操作">
+      <div className="mt-3 flex flex-wrap gap-2" aria-label="示例操作">
         <button type="button" disabled={busy} onClick={() => onRun("import")} className={btnGhost}>
-          导入试点数据
+          导入示例数据
         </button>
-        <button type="button" disabled={busy} onClick={() => onRun("verify")} className={btnGhost}>重新核对试点</button>
+        <button type="button" disabled={busy} onClick={() => onRun("verify")} className={btnGhost}>重新核对示例</button>
         <button type="button" disabled={busy} onClick={() => onRun("snapshot")} className={btnGhost}>生成快照</button>
         {confirmClear ? (
           <>
@@ -546,14 +546,14 @@ export default function BackupTab({
               onClick={() => { setConfirmClear(false); onRun("clear"); }}
               className="rounded-full px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
               style={{ backgroundColor: "var(--bad)" }}>
-              确认删除试点数据
+              确认删除示例数据
             </button>
             <button type="button" disabled={busy} onClick={() => setConfirmClear(false)} className={btnGhost}>取消</button>
           </>
         ) : (
           <button type="button" disabled={busy || !data?.hasSnapshot}
             onClick={() => setConfirmClear(true)} className={btnGhost}>
-            删除试点数据（演练）
+            删除示例数据（演练）
           </button>
         )}
         <button type="button" disabled={busy || !data?.hasSnapshot}
@@ -570,12 +570,12 @@ export default function BackupTab({
           <CheckList checks={verify.checks} />
         </>
       ) : (
-        <p className="mt-2 text-sm text-[var(--dim)]">还没有试点核对记录，导入后自动核对。</p>
+        <p className="mt-2 text-sm text-[var(--dim)]">还没有示例核对记录，导入后自动核对。</p>
       )}
 
       {idMapAll.length > 0 && (
         <div className="mt-6">
-          <h3 className={h3}>ID 映射（源 → 合并版，共 {idMapAll.length} 条）</h3>
+          <h3 className={h3}>ID 映射（源 → 单空间版，共 {idMapAll.length} 条）</h3>
           <ul className="mt-2 space-y-1 text-sm text-[var(--dim)]">
             {idMapAll.map((m) => (
               <li key={`${m.domain}-${m.sourceId}`}>
@@ -586,8 +586,8 @@ export default function BackupTab({
         </div>
       )}
       <p className="mt-6 text-sm leading-relaxed text-[var(--dim)]">
-        旧的七个空间原样保留、不删除；自动备份本地真执行、开关默认关，Drive 未接通先本地并明说。删除演练只按迁移范围删试点行，
-        不影响其它域与非试点数据；恢复按快照原 ID 写回，损坏快照会直接失败并保留现场。
+        旧的七个空间原样保留、不删除；自动备份本地真执行、开关默认关，Drive 未接通先本地并明说。删除演练只按迁移范围删示例行，
+        不影响其它域与非示例数据；恢复按快照原 ID 写回，损坏快照会直接失败并保留现场。
       </p>
     </section>
   );

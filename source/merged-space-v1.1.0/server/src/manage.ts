@@ -514,7 +514,7 @@ export const manageActions = {
         blobsDeleted += 1;
         deletedKeys.push(key);
       }
-      // 清单媒体表与试点封面指针同步（删的是试点封面则指向现封面或清空）
+      // 清单媒体表与示例封面指针同步（删的是示例封面则指向现封面或清空）
       const manifest = await loadManifest(ctx);
       if (manifest) {
         manifest.media = manifest.media.filter((m) => !deletedKeys.includes(m.key));

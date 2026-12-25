@@ -1,4 +1,4 @@
-// 合并版表结构：每行带 migration_id，唯一键 (migration_id, source_id)；
+// 单空间版表结构：每行带 migration_id，唯一键 (migration_id, source_id)；
 // 照片另有 (migration_id, source_photo_key)，照片带 400px 缩略图字段。
 import { integer, real, sqliteTable, text } from "drizzle-orm/sqlite-core";
 

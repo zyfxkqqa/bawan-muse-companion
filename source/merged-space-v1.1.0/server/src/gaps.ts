@@ -231,7 +231,7 @@ async function proactivePackage(
   const kindLine: Record<string, string> = {
     daily: "这次主动分享她当天的日常小事（结合她此刻地点/活动，真实具体，别编造大事）。",
     affection: "这次主动表达想念和亲昵，自然克制，像真人发消息。",
-    selfie: "这次附一张她刚拍的自拍：按她此刻地点/穿着/时间光线真生成第一人称自拍近景发出去，照片收进合并版相册（album_save）；生成失败就只发文字并明说，不文字冒充发图。",
+    selfie: "这次附一张她刚拍的自拍：按她此刻地点/穿着/时间光线真生成第一人称自拍近景发出去，照片收进单空间版相册（album_save）；生成失败就只发文字并明说，不文字冒充发图。",
     voice: `这次先发文字，再附当前声线${voice ? `「${voice.title}」（${voice.service}）` : ""}真生成的语音；生成失败明说，不假装。`,
     text: "这次发一条文字消息主动找他。",
   };
@@ -851,7 +851,7 @@ export const gapActions = {
         args.tag ? `--tag ${shq(args.tag)}` : "",
       ].filter(Boolean).join(" ");
       const spawned = await ctx.agent.spawnTask([
-        `为角色陪伴合并版在 Fish Audio 在线搜声线并回存结果。`,
+        `为角色陪伴单空间版在 Fish Audio 在线搜声线并回存结果。`,
         `1. 运行：${cmd}`,
         `2. 把输出 items 逐条整理后调用本空间动作 voice_search_save，参数 {"jobId": "${jobId}", "items": [{"refId": "条目的 _id", "title": "标题", "author": "作者名（没有就空字符串）", "description": "描述（没有就空字符串）", "tags": ["标签"], "likeCount": 点赞数, "taskCount": 使用次数}]}。只回存真实返回的条目，不要编造。`,
         `3. 若查询失败，调用 voice_search_fail，参数 {"jobId": "${jobId}", "error": "失败原因一句话"}，不要假装搜到了。`,

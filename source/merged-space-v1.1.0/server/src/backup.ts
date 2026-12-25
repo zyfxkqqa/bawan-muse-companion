@@ -98,7 +98,7 @@ export async function verifyMedia(ctx: Ctx): Promise<MediaVerify> {
   const clip = clips[0];
   const clipVoice = clip ? voices.find((v) => v.sourceId === clip.voiceSourceId) : undefined;
   checks.push({
-    label: "引用回填：生成记录 → 合并版声线",
+    label: "引用回填：生成记录 → 单空间版声线",
     ok: clips.length === 0 || (!!clip && !!clipVoice
       && clip.voiceTargetId === clipVoice.id
       && clip.refId === clipVoice.refId
@@ -241,7 +241,7 @@ export const backupActions = {
     async handler(ctx, args) {
       const manifest = await resolveManifest(ctx, args.payloadJson);
       const created = await importSections(ctx, manifest, MEDIA_SECTIONS);
-      // 引用回填：clip.voice_target_id 按 voice_source_id 对到合并版声线 id
+      // 引用回填：clip.voice_target_id 按 voice_source_id 对到单空间版声线 id
       const db = ctx.db<typeof schema>();
       await db.run(sql`UPDATE voice_clips SET voice_target_id = (
           SELECT id FROM voices WHERE voices.migration_id = ${MIGRATION_ID}
@@ -531,7 +531,7 @@ export const backupActions = {
   }),
 
   backup_selftest: defineAction({
-    description: "逐项自测：损坏快照失败保留现场、clear 不误删非试点数据、恢复原 ID 不变、行内媒体哈希篡改可检出、重跑导入幂等；结束恢复原状并重跑核对。",
+    description: "逐项自测：损坏快照失败保留现场、clear 不误删非示例数据、恢复原 ID 不变、行内媒体哈希篡改可检出、重跑导入幂等；结束恢复原状并重跑核对。",
     privileged: thumbPrivileged,
     request: z.object({}),
     response: z.object({
@@ -571,7 +571,7 @@ export const backupActions = {
           ["snapshot_sha256", origSnapshotHash ?? ""],
           ["snapshot_at", origSnapshotAt ?? ""],
         ]);
-        // 2) clear 不误删非试点数据 + 3) 恢复原 ID 不变
+        // 2) clear 不误删非示例数据 + 3) 恢复原 ID 不变
         await db.run(sql`INSERT OR IGNORE INTO scenes
           (migration_id, source_id, idempotency_key, name, category, description,
            is_favorite, source_created_at)
@@ -580,9 +580,9 @@ export const backupActions = {
         const syntheticAfterClear = await allRows(ctx, sql`SELECT id FROM scenes
           WHERE migration_id = 'selftest' AND source_id = 999001`);
         checks.push({
-          label: "clear 只删试点范围、不误删非试点数据",
+          label: "clear 只删示例范围、不误删非示例数据",
           ok: syntheticAfterClear.length === 1 && cleared.deletedScenes === snapshot.scenes.length,
-          detail: `删试点场景 ${cleared.deletedScenes} 条 · 合成非试点行${syntheticAfterClear.length === 1 ? "仍在" : "被误删"}`,
+          detail: `删示例场景 ${cleared.deletedScenes} 条 · 合成非示例行${syntheticAfterClear.length === 1 ? "仍在" : "被误删"}`,
         });
         const restored = await pilotActions.pilot_restore.handler(ctx, {});
         const sceneIdsAfterRestore = (await allRows(ctx, sql`SELECT id, source_id FROM scenes
@@ -629,7 +629,7 @@ export const backupActions = {
             && reg.thumbsTotal > 0 && reg.history === histWant
             && reg.clips === clipsWant && reg.pilotPhotoPresent
             && reg.currentVoice != null,
-          detail: `相册 ${reg.photos} · 封面 ${reg.coverCount} · 最爱 ${reg.favorites} · 缩略图 ${reg.thumbsOk}/${reg.thumbsTotal} · 试点照片 ${reg.pilotPhotoPresent ? 1 : 0}（与相册总数分开计）· 足迹 ${reg.history}/${histWant} · 生成记录 ${reg.clips}/${clipsWant} · 声线 ${reg.voices} 条/${reg.services} 家 · 当前「${reg.currentVoice ?? "无"}」· 映射 ${reg.idMap} · 清单 ${reg.manifestOrigin ?? "无"}${reg.sourceManifestOrigin ? ` · 源清单 ${reg.sourceManifestOrigin}` : " · 源清单未导入（待源端对账）"}`,
+          detail: `相册 ${reg.photos} · 封面 ${reg.coverCount} · 最爱 ${reg.favorites} · 缩略图 ${reg.thumbsOk}/${reg.thumbsTotal} · 示例照片 ${reg.pilotPhotoPresent ? 1 : 0}（与相册总数分开计）· 足迹 ${reg.history}/${histWant} · 生成记录 ${reg.clips}/${clipsWant} · 声线 ${reg.voices} 条/${reg.services} 家 · 当前「${reg.currentVoice ?? "无"}」· 映射 ${reg.idMap} · 清单 ${reg.manifestOrigin ?? "无"}${reg.sourceManifestOrigin ? ` · 源清单 ${reg.sourceManifestOrigin}` : " · 源清单未导入（待源清单核对）"}`,
         });
         // 7) 全量快照删除恢复演练：核心域+相册媒体全表删后按原 ID 恢复
         const full = await buildFullSnapshot(ctx);

@@ -13,7 +13,7 @@ import {
 } from "./manifest";
 import { ensureThumbnails, thumbPrivileged } from "./thumbs";
 
-// 试点域：场景 + 相册封面照片。数据经私有清单导入（manifest.ts），源码无实例内容。
+// 示例域：场景 + 相册封面照片。数据经私有清单导入（manifest.ts），源码无实例内容。
 // 快照 v2 存完整行（含原 target ID）、ID 映射与 blob 清单；restore 真解析快照，
 // 损坏/哈希不一致直接失败且不写任何数据（P0-2/4）。
 
@@ -96,7 +96,7 @@ export async function buildSnapshot(ctx: Ctx): Promise<{ snapshot: Snapshot; has
     WHERE migration_id = ${MIGRATION_ID} ORDER BY source_id`))
     .filter((r) => pilotPhotoSourceId == null || r.sourceId === pilotPhotoSourceId);
   if (sceneRows.length === 0 && photoRows.length === 0) {
-    throw new Error("试点数据为空，先导入再生成快照");
+    throw new Error("示例数据为空，先导入再生成快照");
   }
   const withId = (spec: typeof sceneSpec, rows: Row[]): Row[] => rows.map((r) => ({
     id: r.id ?? null, ...normalizeRow(spec, r),
@@ -262,7 +262,7 @@ export { resolveManifest };
 
 export const pilotActions = {
   pilot_get_state: defineAction({
-    description: "返回试点轻量概要：场景/照片计数、相册封面、快照与最近核对状态（首屏用，不塞映射与核对详情）。",
+    description: "返回示例轻量概要：场景/照片计数、相册封面、快照与最近核对状态（首屏用，不塞映射与核对详情）。",
     request: z.object({}),
     response: z.object({
       scenesCount: z.number(), photosCount: z.number(), pilotPhotoPresent: z.boolean(),
@@ -305,7 +305,7 @@ export const pilotActions = {
   }),
 
   pilot_import: defineAction({
-    description: "幂等导入试点（场景+试点照片）：媒体字节验哈希落盘后 batch 写行与映射；可带 payloadJson 私有清单参数，重跑不重复。",
+    description: "幂等导入示例（场景+示例照片）：媒体字节验哈希落盘后 batch 写行与映射；可带 payloadJson 私有清单参数，重跑不重复。",
     privileged: thumbPrivileged,
     request: z.object({ payloadJson: z.string().max(30_000_000).optional() }),
     response: z.object({
@@ -335,7 +335,7 @@ export const pilotActions = {
   }),
 
   pilot_verify: defineAction({
-    description: "试点第二遍读回核对：逐字段、行内媒体哈希、ID 映射反查、快照完整性（缺快照失败）。",
+    description: "示例第二遍读回核对：逐字段、行内媒体哈希、ID 映射反查、快照完整性（缺快照失败）。",
     request: z.object({}),
     response: z.object({ verify: verifyOut }),
     async handler(ctx) {
@@ -346,7 +346,7 @@ export const pilotActions = {
   }),
 
   pilot_snapshot: defineAction({
-    description: "生成试点快照 v2（完整行含原 target ID、ID 映射、blob 清单 + SHA-256），供删除后恢复演练。",
+    description: "生成示例快照 v2（完整行含原 target ID、ID 映射、blob 清单 + SHA-256），供删除后恢复演练。",
     request: z.object({}),
     response: z.object({ snapshotAt: z.number(), canonicalSha256: z.string() }),
     async handler(ctx) {
@@ -357,7 +357,7 @@ export const pilotActions = {
   }),
 
   pilot_clear: defineAction({
-    description: "按 migration_id/幂等键范围删除试点行（场景+试点照片）做恢复演练；非试点数据、其它域、blob 与快照保留。",
+    description: "按 migration_id/幂等键范围删除示例行（场景+示例照片）做恢复演练；非示例数据、其它域、blob 与快照保留。",
     request: z.object({}),
     response: z.object({ deletedScenes: z.number(), deletedPhotos: z.number() }),
     async handler(ctx) {
@@ -385,7 +385,7 @@ export const pilotActions = {
         ["last_verify", JSON.stringify({
           passed: false, checkedAt: Date.now(), stale: false,
           scenesCount: 0, photosCount: 0, canonicalSha256: "",
-          checks: [{ label: "试点数据已删除（演练）", ok: false, detail: "从快照恢复后重新核对" }],
+          checks: [{ label: "示例数据已删除（演练）", ok: false, detail: "从快照恢复后重新核对" }],
         } satisfies PilotVerify)],
         ["verify_stale:pilot", "0"],
       ]);
@@ -395,7 +395,7 @@ export const pilotActions = {
   }),
 
   pilot_restore: defineAction({
-    description: "真读快照恢复试点：校验哈希与 blob 后 batch 按原 target ID 恢复行与 ID 映射；损坏快照失败并保留现场。",
+    description: "真读快照恢复示例：校验哈希与 blob 后 batch 按原 target ID 恢复行与 ID 映射；损坏快照失败并保留现场。",
     privileged: thumbPrivileged,
     request: z.object({}),
     response: z.object({

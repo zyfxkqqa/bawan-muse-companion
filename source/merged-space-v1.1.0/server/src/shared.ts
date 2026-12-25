@@ -5,7 +5,7 @@ import * as schema from "./schema";
 
 // 各域共享工具（唯一出处）：迁移 id、哈希、状态 KV、核对形状、核对过期标记。
 // 私有实例数据不进源码：行数据与媒体字节经导入参数进入，只存数据库（见 manifest.ts）。
-export const MIGRATION_ID = "827a6a44-8b58-48cd-a032-4fe66c7e0aeb";
+export const MIGRATION_ID = "00000000-0000-4000-8000-000000000001";
 
 export const checkOut = z.object({ label: z.string(), ok: z.boolean(), detail: z.string() });
 export type Check = z.infer<typeof checkOut>;

@@ -117,22 +117,22 @@ function Shell() {
     mutationFn: async (kind: PilotOp) => {
       if (kind === "import") {
         const r = await api.pilot_import({});
-        return `导入完成：本次新建场景 ${r.createdScenes} 条、试点照片 ${r.createdPhotos} 张（重跑不重复）；核对${r.verify.passed ? "全部通过" : "有未通过项"}`;
+        return `导入完成：本次新建场景 ${r.createdScenes} 条、示例照片 ${r.createdPhotos} 张（重跑不重复）；核对${r.verify.passed ? "全部通过" : "有未通过项"}`;
       }
       if (kind === "verify") {
         const r = await api.pilot_verify({});
-        return `核对${r.verify.passed ? "全部通过" : "有未通过项"}：场景 ${r.verify.scenesCount} 条、试点照片 ${r.verify.photosCount} 张`;
+        return `核对${r.verify.passed ? "全部通过" : "有未通过项"}：场景 ${r.verify.scenesCount} 条、示例照片 ${r.verify.photosCount} 张`;
       }
       if (kind === "snapshot") {
         const r = await api.pilot_snapshot({});
-        return `试点快照已生成，哈希 ${r.canonicalSha256.slice(0, 16)}…`;
+        return `示例快照已生成，哈希 ${r.canonicalSha256.slice(0, 16)}…`;
       }
       if (kind === "clear") {
         const r = await api.pilot_clear({});
-        return `试点数据已删除（场景 ${r.deletedScenes} 条、试点照片 ${r.deletedPhotos} 张），可从快照恢复`;
+        return `示例数据已删除（场景 ${r.deletedScenes} 条、示例照片 ${r.deletedPhotos} 张），可从快照恢复`;
       }
       const r = await api.pilot_restore({});
-      return `已从快照恢复：场景 ${r.createdScenes} 条、试点照片 ${r.createdPhotos} 张；核对${r.verify.passed ? "全部通过" : "有未通过项"}`;
+      return `已从快照恢复：场景 ${r.createdScenes} 条、示例照片 ${r.createdPhotos} 张；核对${r.verify.passed ? "全部通过" : "有未通过项"}`;
     },
     onSuccess: (msg) => setNotice(msg),
     onError: (e) => setNotice(e instanceof Error ? e.message : "操作失败"),
